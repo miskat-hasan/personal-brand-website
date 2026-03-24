@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Logo } from '../components/svg';
+import { LogoSVG } from '../components/svg';
 
 const style = `
   @keyframes cornerTopLeft {
@@ -79,19 +79,19 @@ function Navbar() {
   }, []);
 
   return (
-    <>
+    <nav className='bg-[#040404] h-[80px] md:h-[106px] flex flex-col w-full justify-center px-3'>
       <style>{style}</style>
-      <nav className="flex justify-between items-center px-10 bg-[#0d0d0d] h-16 border-b border-[#1a1a1a] sticky top-0 z-50 flex-wrap">
+      <div className="flex justify-between max-w-[1680px] mx-auto w-full">
 
 
       {/* logo */}
-        <div className="flex items-center h-8 md:h-10">
-          <Logo />
-        </div>
+        <figure className='w-60 md:w-72 2xl:w-[417.64px] 2xl:h-[65.12px]'>
+          <LogoSVG />
+        </figure>
 
         {/* Desktop Links */}
         {!isMobile && (
-          <ul className="flex gap-3 items-center list-none m-0 p-0">
+          <ul className="flex gap-3 lg:gap-5 xl:gap-8 2xl:gap-[51px] items-center list-none m-0 p-0">
             {links.map((item) => (
               <li key={item.key} className="relative py-1">
                 {hovered === item.key && active !== item.key && (
@@ -103,8 +103,8 @@ function Navbar() {
 
                 <a href={`#${item.key.toLowerCase()}`}
                   className={`
-                    text-[13px] font-semibold tracking-widest uppercase px-3 py-1 
-                    transition-all duration-200 inline-block
+                    font-['Montserrat'] text-[15.6px] font-bold leading-[20px]
+                    transition-all duration-200
                     ${active === item.key
                       ? 'text-[#00aaff] bg-transparent'
                       : hovered === item.key
@@ -125,7 +125,7 @@ function Navbar() {
             <li className="relative" ref={langRef}>
               <button
                 onClick={() => setLangDropdown(!langDropdown)}
-                className="flex items-center gap-1 text-[13px] font-semibold tracking-widest uppercase px-3 py-1 text-[#cccccc] hover:text-white hover:bg-[#00aaff] transition-all duration-200 border-none bg-transparent cursor-pointer"
+                className="flex items-center gap-1 text-[15.6px] font-semibold tracking-widest uppercase px-3 py-1 text-[#cccccc] hover:text-white hover:bg-[#00aaff] transition-all duration-200 border-none bg-transparent cursor-pointer"
               >
                 {currentLang.label}
                 <i className={`fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ${langDropdown ? 'rotate-180' : ''}`} />
@@ -171,7 +171,7 @@ function Navbar() {
 
         {/* Mobile Dropdown */}
         {isMobile && menuOpen && (
-          <ul className="list-none absolute top-14 w-[300px] right-2 bg-[#0d0d0d] py-2 m-0 border border-[#333]">
+          <ul className="list-none absolute top-20 w-full sm:w-[300px] right-0 sm:right-2 bg-[#0d0d0d] py-2 m-0 border border-[#333]">
             {links.map((item) => (
               <li key={item.key} className="border-b border-[#1a1a1a]">
 
@@ -212,8 +212,8 @@ function Navbar() {
           </ul>
         )}
 
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 }
 
