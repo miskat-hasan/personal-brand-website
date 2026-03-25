@@ -63,13 +63,13 @@ function AboutMe() {
               <p key={num}>
                 <span
                   className="text-[#03BCFC] mb-3"
-                  style={{ fontFamily: 'Montserrat', fontWeight: 700, fontSize: '18px', md: '22px', lineHeight: '30px', md: '38px', letterSpacing: '2%' }}
+                  // style={{ fontFamily: 'Montserrat', fontWeight: 700, fontSize: '18px', md: '22px', lineHeight: '30px', md: '38px', letterSpacing: '2%' }}
                 >
                   {t(`gum_${num}_title`)}
                 </span>
                 <span
                   className="text-[#000000] mb-3"
-                  style={{ fontFamily: 'Montserrat', fontWeight: 400, fontSize: '18px', md: '22px', lineHeight: '30px', md: '38px', letterSpacing: '2%' }}
+                  // style={{ fontFamily: 'Montserrat', fontWeight: 400, fontSize: '18px', md: '22px', lineHeight: '30px', md: '38px', letterSpacing: '2%' }}
                 >
                   {t(`gum_${num}_desc`)}
                 </span>
